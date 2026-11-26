@@ -1,3 +1,5 @@
+frequencies = {'A': 35, 'B': 25, 'C':20, 'D': 15, 'E': 5}
+
 def remove_smallest(groups):
     """
     Find the group with the smallest frequency, remove it from the list,
@@ -69,7 +71,7 @@ def huffman(freqs):
         for char in left[1]:
             new_codes[char] = "0" + left[1][char]
         for char in right[1]:
-            new_codes = "1" + right[1][char]
+            new_codes[char] = "1" + right[1][char]
 
         new_total = left[0] + right[0]
         groups.append([new_total, new_codes])
@@ -77,3 +79,18 @@ def huffman(freqs):
     # Only one group is left: its dictionary has every letter's final code.
     return groups[0][1]
 
+def calculate_average_bits(freqs, huffman_code):
+    total_freq = 0
+    freq_by_size = 0
+
+    for bit, binary in huffman_code:
+        print(f"bit: {bit}, binary: {binary} ",)
+        # for freq in freqs:
+        #     total_freq = total_freq + freqs[freq]
+        #     if freq[0] == bit[0]:
+        #         freq_by_size = freqs[freq]*bit[1]
+            
+    print(f"total frequency: {total_freq}")
+
+print(huffman(frequencies))
+calculate_average_bits(frequencies, huffman(frequencies))
