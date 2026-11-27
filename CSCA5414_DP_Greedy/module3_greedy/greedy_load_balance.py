@@ -56,4 +56,18 @@ def greedy_load_balance(T, m):
 
     return A
 
+
+def sorted_greedy_load_balance(T, m):
+    """
+    Same as greedy_load_balance, but the longest jobs go first
+    (Erickson J.1, SortedGreedyLoadBalance).
+
+    Input and output: same as greedy_load_balance. A[j] refers to the
+    j-th job in the SORTED order, not the original order.
+    """
+    # sort T in descreasing order
+    T_sorted = sorted(T, reverse=True)
+    return greedy_load_balance(T_sorted, m)
+
 greedy_load_balance(T, m)
+sorted_greedy_load_balance(T, m)
