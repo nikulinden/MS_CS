@@ -39,7 +39,7 @@ def greedy_load_balance(T, m):
     for j in range(n):
         # mini <- arg min_i Total[i] (which machine has the smallest total)
         mini = 0
-        for i in range(m):
+        for i in range(m-1):
             if Total[i] < Total[mini]:
                 mini = i
 
@@ -52,9 +52,9 @@ def greedy_load_balance(T, m):
         # Total[mini] <- Total[mini] + T[j]
         print(F"jobs {T[j]} -> machine {mini} totals: {Total}")
     
-    print (f"makespan: {max(Total)}")
+    print (f"assignment list: {A}, makespan: {max(Total)}")
 
-    return A
+    return (Total, A)
 
 
 def sorted_greedy_load_balance(T, m):
