@@ -92,15 +92,23 @@ def dpll_algorithm(formula, partial_truth_assign, j):
     # --- Try x_j = True  (pseudocode: truth_assign0, e0) ---
     extend_truth_assignment(partial_truth_assign, j, True)
     e0 = formula.evaluate(partial_truth_assign)
-    if e0 == ...:                        # satisfied
-        return ...
-    if e0 == ...:                        # indeterminate -> go one level deeper
-        result, final_truth_assign = dpll_algorithm(formula, partial_truth_assign, ...)
+    if e0 == 1:                        # satisfied
+        return True, partial_truth_assign
+    if e0 == 0:                        # indeterminate -> go one level deeper
+        result, final_truth_assign = dpll_algorithm(formula, partial_truth_assign, j+1)
         if result:
-            return ...
+            return True, final_truth_assign
 
     # --- Try x_j = False  (pseudocode: truth_assign1, e1) ---
     # same pattern as above, with False
+    extend_truth_assignment(partial_truth_assign, j, False)
+    e1 = formula.evaluate(partial_truth_assign)
+    if e1 == 1:
+        return True, partial_truth_assign
+    if e1 == 0:
+        result, final_truth_assign = dpll_algorithm(formula, partial_truth_assign, j+1)
+        if result:
+            return True, final_truth_assign
 
     # --- Both failed: clean up x_j, report failure ---
     forget_var_in_truth_assign(partial_truth_assign, j)
